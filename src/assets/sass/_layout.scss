@@ -1,0 +1,20 @@
+@use 'variables' as *;
+
+// Building blocks: section → container → row → column
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  margin-inline: auto;
+  padding-inline: $container-padding;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-5;
+}
+
+.column {
+  flex: 1 1 0;
+  min-width: 0;
+}

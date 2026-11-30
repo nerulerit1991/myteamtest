@@ -1,0 +1,128 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+// Mobile-first: rows render as labelled cards, tablet and up render a regular table.
+.product-table {
+  border-radius: $radius-lg;
+  background-color: $color-surface;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+
+  &__table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+
+    @include tablet-up {
+      display: table;
+    }
+
+    tbody {
+      display: block;
+
+      @include tablet-up {
+        display: table-row-group;
+      }
+    }
+  }
+
+  &__caption {
+    @include visually-hidden;
+  }
+
+  &__head {
+    @include mobile {
+      @include visually-hidden;
+    }
+  }
+
+  &__heading {
+    padding: $space-3 $space-4;
+    border-bottom: 1px solid $color-border;
+    background-color: $color-table-head;
+    text-align: left;
+    white-space: nowrap;
+    @include label-text;
+
+    &--action {
+      width: 1%;
+    }
+  }
+
+  &__row {
+    display: block;
+    padding: $space-4;
+    border-bottom: 1px solid $color-border;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @include tablet-up {
+      display: table-row;
+      padding: 0;
+    }
+  }
+
+  &__cell {
+    display: block;
+    padding-block: $space-2;
+    font-size: $font-size-sm;
+    vertical-align: top;
+
+    &::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: $space-1;
+      @include label-text;
+    }
+
+    @include tablet-up {
+      display: table-cell;
+      padding: $space-3 $space-4;
+      border-bottom: 1px solid $color-border;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  &__row:last-child &__cell {
+    @include tablet-up {
+      border-bottom: 0;
+    }
+  }
+
+  &__title {
+    font-weight: $font-weight-semibold;
+    color: $color-heading;
+
+    @include tablet-up {
+      min-width: 9rem;
+    }
+  }
+
+  &__description {
+    color: $color-text-muted;
+  }
+
+  &__category {
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-2;
+
+    .btn {
+      flex: 1 1 0;
+
+      @include tablet-up {
+        flex: 0 0 auto;
+      }
+    }
+  }
+}

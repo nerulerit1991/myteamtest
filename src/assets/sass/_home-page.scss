@@ -1,0 +1,55 @@
+@use 'variables' as *;
+@use 'mediaqueries' as *;
+
+.home-page {
+  padding-block: $space-6;
+
+  @include tablet-up {
+    padding-block: $space-8;
+  }
+
+  &__header {
+    margin-bottom: $space-5;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+
+    @include tablet-up {
+      font-size: $font-size-xxl;
+    }
+  }
+
+  &__intro {
+    margin-top: $space-2;
+    font-size: $font-size-base;
+    color: $color-text-muted;
+
+    @include tablet-up {
+      font-size: $font-size-lg;
+    }
+  }
+
+  &__status {
+    padding: $space-5;
+    border-radius: $radius-lg;
+    background-color: $color-surface;
+    color: $color-text-muted;
+    text-align: center;
+  }
+
+  &__error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    margin-bottom: $space-4;
+    padding: $space-4;
+    border: 1px solid $color-error-border;
+    border-radius: $radius-md;
+    background-color: $color-error-bg;
+    color: $color-error-text;
+  }
+}
