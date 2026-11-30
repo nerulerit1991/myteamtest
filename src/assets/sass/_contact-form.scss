@@ -1,0 +1,67 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.contact-form {
+  width: 100%;
+
+  &__label {
+    display: block;
+    margin-bottom: $space-2;
+    color: $color-text;
+    font-weight: $font-weight-semibold;
+  }
+
+  // Mobile: input and full-width button stacked; tablet+: same row
+  &__controls {
+    @include flex(column, stretch, flex-start, $space-3);
+
+    @include tablet-up {
+      flex-direction: row;
+    }
+  }
+
+  &__input {
+    @include input-base;
+    flex: 1 1 auto;
+
+    &[aria-invalid='true'] {
+      border-color: $color-error;
+    }
+  }
+
+  &__button {
+    @include button-primary;
+    flex: 0 0 auto;
+    width: 100%;
+
+    @include tablet-up {
+      width: auto;
+      min-width: 100px;
+    }
+  }
+
+  // Always rendered so validation / success / error messages never shift the layout
+  &__status {
+    min-height: $status-min-height;
+    margin-top: $space-3;
+    padding: $space-3 $space-4;
+    border: 1px solid transparent;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    overflow-wrap: anywhere;
+
+    &--validation,
+    &--error {
+      border-color: $color-error;
+      background-color: $color-error-bg;
+      color: $color-error;
+    }
+
+    &--success {
+      border-color: $color-success;
+      background-color: $color-success-bg;
+      color: $color-success;
+    }
+  }
+}
