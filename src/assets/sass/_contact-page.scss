@@ -1,0 +1,75 @@
+@use 'variables' as *;
+@use 'mediaqueries' as *;
+
+.contact-page {
+  padding-block: $space-6;
+
+  @include tablet-up {
+    padding-block: $space-8;
+  }
+
+  &__header {
+    margin-bottom: $space-5;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+
+    @include tablet-up {
+      font-size: $font-size-xxl;
+    }
+  }
+
+  &__intro {
+    margin-top: $space-2;
+    font-size: $font-size-base;
+    color: $color-text-muted;
+
+    @include tablet-up {
+      font-size: $font-size-lg;
+    }
+  }
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  max-width: $contact-form-max-width;
+  padding: $space-5;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  background-color: $color-surface;
+  box-shadow: $shadow-sm;
+
+  @include tablet-up {
+    padding: $space-6;
+  }
+
+  &__alert {
+    padding: $space-3 $space-4;
+    border: 1px solid transparent;
+    border-radius: $radius-md;
+
+    &--success {
+      border-color: $color-success-border;
+      background-color: $color-success-bg;
+      color: $color-success-text;
+    }
+
+    &--error {
+      border-color: $color-error-border;
+      background-color: $color-error-bg;
+      color: $color-error-text;
+    }
+  }
+
+  &__submit {
+    align-self: stretch;
+
+    @include tablet-up {
+      align-self: flex-start;
+    }
+  }
+}
