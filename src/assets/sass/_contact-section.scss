@@ -1,0 +1,10 @@
+@use 'variables' as *;
+@use 'mediaqueries' as *;
+
+.contact-section {
+  &__intro {
+    @include desktop-up {
+      max-width: 480px;
+    }
+  }
+}

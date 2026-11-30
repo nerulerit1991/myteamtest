@@ -1,0 +1,18 @@
+@use 'variables' as *;
+@use 'mediaqueries' as *;
+
+.services-section {
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-5;
+
+    @include tablet-up {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include desktop-up {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
