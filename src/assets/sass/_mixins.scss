@@ -20,6 +20,35 @@
   line-height: $line-height-tight;
 }
 
+// Uppercase gold eyebrow (Figma "Hero / Eyebrow"); 12px on mobile for legibility.
+@mixin eyebrow {
+  margin: 0;
+  color: $color-gold;
+  font-family: $font-family-sans;
+  font-size: $font-size-12;
+  font-weight: $font-weight-regular;
+  letter-spacing: $letter-spacing-eyebrow;
+  text-transform: uppercase;
+
+  @include tablet-up {
+    font-size: $font-size-11;
+  }
+}
+
+// Small uppercase label (Figma "Logo / Descriptor"); 12px on mobile for legibility.
+@mixin descriptor {
+  color: $color-taupe;
+  font-family: $font-family-sans;
+  font-size: $font-size-12;
+  font-weight: $font-weight-regular;
+  letter-spacing: $letter-spacing-descriptor;
+  text-transform: uppercase;
+
+  @include tablet-up {
+    font-size: $font-size-10;
+  }
+}
+
 @mixin button-primary {
   display: inline-flex;
   align-items: center;

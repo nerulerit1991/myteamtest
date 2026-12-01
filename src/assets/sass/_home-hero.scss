@@ -1,0 +1,59 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+// Hero: plain black background only (team lead: no background image, no scrim).
+.home-hero {
+  padding-block: $space-12 $space-10;
+  border-bottom: 1px solid $color-gold-hairline; // Figma "Divider / Gold Hairline"
+  background-color: $color-ink;
+
+  @include tablet-up {
+    padding-block: $space-16 $space-12;
+  }
+
+  @include desktop-up {
+    padding-block: $space-16;
+  }
+
+  &__copy {
+    @include flex(column, $space-5);
+    max-width: $hero-copy-max-width;
+
+    @include desktop-up {
+      gap: $space-7;
+    }
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+  }
+
+  &__title {
+    color: $color-cream;
+    font-family: $font-family-serif;
+    font-size: $font-size-40;
+    font-weight: $font-weight-regular;
+    line-height: $line-height-tight;
+
+    @include tablet-up {
+      font-size: $font-size-56;
+    }
+
+    @include desktop-up {
+      font-size: $font-size-72;
+    }
+  }
+
+  &__subhead {
+    max-width: $hero-subhead-max-width;
+    color: $color-stone;
+    font-family: $font-family-sans;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+
+    @include tablet-up {
+      font-size: $font-size-17;
+    }
+  }
+}

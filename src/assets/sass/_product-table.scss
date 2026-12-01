@@ -1,0 +1,127 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+// Mobile: every row is a stacked card (labels come from data-label).
+// Tablet and up: a regular table.
+.product-table {
+  display: block;
+  width: 100%;
+
+  @include tablet-up {
+    display: table;
+  }
+
+  &__body {
+    display: block;
+
+    @include tablet-up {
+      display: table-row-group;
+    }
+  }
+
+  border-collapse: collapse;
+  color: $color-stone;
+  font-family: $font-family-sans;
+  font-size: $font-size-14;
+  line-height: $line-height-base;
+
+  &__head {
+    // Column headings are repeated per cell on mobile, so hide the header row there.
+    @include mobile-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  &__row {
+    display: block;
+    padding-block: $space-4;
+    border-bottom: 1px solid $color-gold-hairline;
+
+    @include tablet-up {
+      display: table-row;
+      padding-block: 0;
+    }
+  }
+
+  &__heading {
+    @include descriptor;
+    padding: $space-4;
+    border-bottom: 1px solid $color-gold-hairline;
+    text-align: left;
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &--action {
+      padding-right: 0;
+      text-align: right;
+    }
+  }
+
+  &__cell {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: $space-3;
+    padding-block: $space-1;
+
+    // Mobile label taken from the cell's data-label attribute.
+    &::before {
+      @include descriptor;
+      content: attr(data-label);
+      padding-top: 2px;
+    }
+
+    @include tablet-up {
+      display: table-cell;
+      padding: $space-4;
+      vertical-align: top;
+
+      &::before {
+        content: none;
+      }
+
+      &:first-child {
+        padding-left: 0;
+      }
+    }
+
+    &--title {
+      color: $color-cream;
+    }
+
+    &--category {
+      color: $color-gold;
+      text-transform: capitalize;
+    }
+
+    &--action {
+      @include tablet-up {
+        padding-right: 0;
+        text-align: right;
+      }
+    }
+  }
+
+  &__actions {
+    @include flex(row, $space-2, center);
+    flex-wrap: wrap;
+
+    @include tablet-up {
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+    }
+  }
+
+  &__empty {
+    padding-block: $space-8;
+    color: $color-stone;
+    text-align: center;
+  }
+}

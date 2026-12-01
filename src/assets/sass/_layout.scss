@@ -7,6 +7,20 @@
   max-width: $container-max-width;
   margin-inline: auto;
   padding-inline: $container-padding;
+
+  // Full-bleed design frame (1440px) with Figma side padding.
+  &--wide {
+    max-width: $container-wide-max-width;
+    padding-inline: $container-wide-padding-mobile;
+
+    @include tablet-up {
+      padding-inline: $container-wide-padding-tablet;
+    }
+
+    @include desktop-up {
+      padding-inline: $container-wide-padding-desktop;
+    }
+  }
 }
 
 .row {
