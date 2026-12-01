@@ -1,0 +1,35 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.form-field {
+  @include flex(column, $space-2);
+
+  &__label {
+    font-weight: $font-weight-semibold;
+  }
+
+  &__input {
+    width: 100%;
+    min-height: $input-height;
+    padding: $space-2 $space-3;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-sm;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    &:focus-visible {
+      @include focus-ring;
+      border-color: var(--color-primary);
+    }
+
+    &--invalid {
+      border-color: var(--color-error);
+    }
+  }
+
+  &__error {
+    color: var(--color-error);
+    font-size: $font-size-sm;
+  }
+}

@@ -1,0 +1,58 @@
+@use 'variables' as *;
+@use 'mediaqueries' as *;
+
+@mixin flex($direction: row, $gap: 0, $align: stretch, $justify: flex-start) {
+  display: flex;
+  flex-direction: $direction;
+  gap: $gap;
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin focus-ring {
+  outline: $focus-ring-width solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@mixin heading($size) {
+  font-size: $size;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+}
+
+@mixin button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: $input-height;
+  padding: $space-3 $space-8;
+  border: 0;
+  border-radius: $radius-sm;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: opacity $transition-fast, transform $transition-fast;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
