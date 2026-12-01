@@ -1,0 +1,23 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.contact-form {
+  @include flex(column, $space-6);
+
+  &__submit {
+    @include button-primary;
+    width: 100%;
+
+    @include tablet-up {
+      width: auto;
+      align-self: flex-start;
+    }
+  }
+
+  &__status {
+    min-height: $line-height-base * 1em;
+    color: var(--color-success);
+    font-weight: $font-weight-semibold;
+  }
+}

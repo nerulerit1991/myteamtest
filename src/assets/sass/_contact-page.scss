@@ -1,0 +1,46 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.contact-page {
+  &__section {
+    padding-block: $space-12;
+
+    @include desktop-up {
+      padding-block: $space-16;
+    }
+  }
+
+  &__intro {
+    @include flex(column, $space-4);
+
+    @include desktop-up {
+      padding-top: $space-8;
+    }
+  }
+
+  &__title {
+    @include heading($font-size-h1-mobile);
+
+    @include desktop-up {
+      font-size: $font-size-h1-desktop;
+    }
+  }
+
+  &__lead {
+    max-width: 32rem;
+    color: var(--color-text-muted);
+    font-size: $font-size-lg;
+  }
+
+  &__form {
+    padding: $space-6;
+    border-radius: $radius-md;
+    background-color: var(--color-surface);
+    box-shadow: $shadow-card;
+
+    @include tablet-up {
+      padding: $space-8;
+    }
+  }
+}
