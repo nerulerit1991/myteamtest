@@ -1,0 +1,41 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.home-page {
+  &__section {
+    padding-block: $space-12;
+
+    @include desktop-up {
+      padding-block: $space-16;
+    }
+  }
+
+  &__products {
+    @include flex(column, $space-6);
+  }
+
+  &__heading {
+    @include heading($font-size-lg * 1.5);
+  }
+
+  &__error {
+    @include flex(column, $space-3, flex-start);
+    padding: $space-4;
+    border: 1px solid var(--color-error);
+    border-radius: $radius-sm;
+    background-color: var(--color-surface);
+    color: var(--color-error);
+    font-weight: $font-weight-semibold;
+
+    @include tablet-up {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__retry {
+    @include button-primary(sm);
+  }
+}

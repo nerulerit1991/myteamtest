@@ -1,0 +1,85 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+// Scrollable wrapper keeps the table usable on small screens (keyboard-scrollable via tabindex).
+.product-table {
+  position: relative;
+  overflow-x: auto;
+  border-radius: $radius-md;
+  background-color: var(--color-surface);
+  box-shadow: $shadow-card;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: $table-min-width;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  &__caption {
+    @include visually-hidden;
+  }
+
+  &__heading {
+    padding: $space-3 $space-4;
+    background-color: var(--color-table-header);
+    color: var(--color-text);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+
+    &--action {
+      text-align: right;
+    }
+  }
+
+  &__row + &__row {
+    border-top: 1px solid var(--color-table-divider);
+  }
+
+  &__cell {
+    padding: $space-4;
+    vertical-align: top;
+    font-weight: $font-weight-regular;
+
+    &--title {
+      font-weight: $font-weight-semibold;
+    }
+
+    &--description {
+      max-width: $table-description-max-width;
+      color: var(--color-text-muted);
+    }
+
+    &--action {
+      vertical-align: middle;
+    }
+  }
+
+  &__message {
+    padding: $space-8 $space-4;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  &__actions {
+    @include flex(row, $space-2, center, flex-end);
+  }
+
+  &__button {
+    &--add {
+      @include button-primary(sm);
+    }
+
+    &--delete {
+      @include button-danger(sm);
+    }
+  }
+}
