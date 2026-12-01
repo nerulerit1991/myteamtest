@@ -1,0 +1,54 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+// Figma "Button / Primary" + "Button / Secondary" at the compact (42px) size.
+.app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: $button-height;
+  padding: $space-3 $space-6; // 12px 24px
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: $font-family-sans;
+  font-size: $font-size-13;
+  font-weight: $font-weight-regular;
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity $transition-fast, transform $transition-fast;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-cream;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &--primary {
+    background-color: $color-gold;
+    color: $color-ink;
+  }
+
+  &--secondary {
+    border-color: $color-gold-border;
+    background-color: transparent;
+    color: $color-gold;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}

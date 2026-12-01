@@ -1,0 +1,46 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.home-page {
+  min-height: 100vh;
+  background-color: $color-ink;
+  color: $color-sand;
+  font-family: $font-family-sans;
+
+  // Figma "03 / Credentials" section padding: 48px top / 56px bottom.
+  &__section {
+    padding: $space-12 0 $space-14 0;
+  }
+
+  &__header {
+    @include flex(column, $space-2);
+    margin-bottom: $space-6;
+  }
+
+  &__eyebrow {
+    @include eyebrow;
+  }
+
+  &__heading {
+    color: $color-cream;
+    font-family: $font-family-serif;
+    font-size: $font-size-h1-mobile;
+    font-weight: $font-weight-regular;
+    line-height: $line-height-tight;
+  }
+
+  &__status {
+    margin-bottom: $space-4;
+    color: $color-stone;
+    font-size: $font-size-14;
+
+    &:empty {
+      display: none;
+    }
+
+    &--error {
+      color: $color-gold;
+    }
+  }
+}

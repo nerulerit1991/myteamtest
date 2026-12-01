@@ -2,6 +2,12 @@
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 
+@mixin mobile-only {
+  @media (max-width: ($breakpoint-tablet - 1px)) {
+    @content;
+  }
+}
+
 @mixin tablet-up {
   @media (min-width: $breakpoint-tablet) {
     @content;
