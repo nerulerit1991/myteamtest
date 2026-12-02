@@ -1,0 +1,45 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+// Solid black hero (team lead: no background image).
+.home-hero {
+  @include flex(column, 0, stretch, center);
+  min-height: $hero-min-height-mobile;
+  padding-block: $space-12;
+  background-color: var(--color-hero-background);
+  color: var(--color-hero-text);
+
+  @include tablet-up {
+    min-height: $hero-min-height-tablet;
+    padding-block: $space-16;
+  }
+
+  @include desktop-up {
+    min-height: $hero-min-height-desktop;
+    padding-block: $space-24;
+  }
+
+  &__content {
+    @include flex(column, $space-4);
+    max-width: $hero-content-max-width;
+  }
+
+  &__eyebrow {
+    @include eyebrow-label;
+    color: var(--color-hero-accent);
+  }
+
+  &__title {
+    @include heading($font-size-h1-mobile);
+
+    @include desktop-up {
+      font-size: $font-size-h1-desktop;
+    }
+  }
+
+  &__lead {
+    color: var(--color-hero-text-muted);
+    font-size: $font-size-lg;
+  }
+}

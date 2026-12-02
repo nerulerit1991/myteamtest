@@ -1,0 +1,28 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.home-page {
+  &__section {
+    padding-block: $space-12;
+
+    @include desktop-up {
+      padding-block: $space-16;
+    }
+  }
+
+  &__header {
+    @include flex(row, $space-4, baseline, space-between);
+    flex-wrap: wrap;
+    margin-bottom: $space-6;
+  }
+
+  &__heading {
+    @include heading($font-size-h2);
+  }
+
+  &__count {
+    color: var(--color-text-muted);
+    font-size: $font-size-sm;
+  }
+}
