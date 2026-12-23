@@ -1,0 +1,183 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+// Mobile-first: each row is a stacked card with labelled cells (labels from data-label).
+// From tablet up it renders as a regular table.
+.items-table {
+  width: 100%;
+
+  @include tablet-up {
+    overflow-x: auto;
+    border-radius: $radius-md;
+    background-color: var(--color-surface);
+    box-shadow: $shadow-card;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &__table {
+    display: block;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+
+    @include tablet-up {
+      display: table;
+      min-width: 40rem;
+    }
+  }
+
+  &__caption {
+    display: block;
+    padding: 0 0 $space-3;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    text-align: left;
+
+    @include tablet-up {
+      display: table-caption;
+      padding: $space-4 $space-6 $space-2;
+    }
+  }
+
+  &__head {
+    @include visually-hidden;
+
+    @include tablet-up {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+
+    @include tablet-up {
+      display: table-row-group;
+    }
+  }
+
+  // Mobile: every row is its own card showing all four fields (Title, Description, Category, Action).
+  &__row {
+    display: block;
+    width: 100%;
+    padding: $space-2 0;
+    border: 1px solid var(--color-border);
+    border-radius: $radius-md;
+    background-color: var(--color-surface);
+    box-shadow: $shadow-card;
+
+    @include tablet-up {
+      display: table-row;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+
+  &__heading,
+  &__cell {
+    padding: $space-3 $space-4;
+    vertical-align: middle;
+
+    @include tablet-up {
+      padding-inline: $space-4;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    @include desktop-up {
+      padding-inline: $space-6;
+    }
+  }
+
+  &__cell {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: $space-3;
+    align-items: center;
+    padding-block: $space-2;
+    overflow-wrap: anywhere;
+
+    &::before {
+      content: attr(data-label);
+      color: var(--color-text-muted);
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+    }
+
+    @include tablet-up {
+      display: table-cell;
+      padding-block: $space-3;
+      overflow-wrap: normal;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  &__heading {
+    color: var(--color-text-muted);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  &__row:last-child &__cell {
+    @include tablet-up {
+      border-bottom: 0;
+    }
+  }
+
+  &__cell--title {
+    font-weight: $font-weight-semibold;
+  }
+
+  // Short, single-word columns: keep them on one line so words never break and buttons sit side by side.
+  &__cell--nowrap {
+    @include tablet-up {
+      width: 1%;
+      white-space: nowrap;
+    }
+  }
+
+  &__cell--empty {
+    display: block;
+    color: var(--color-text-muted);
+
+    @include tablet-up {
+      display: table-cell;
+    }
+  }
+
+  &__actions {
+    @include flex(row, $space-2, center);
+    flex-wrap: wrap;
+
+    @include tablet-up {
+      flex-wrap: nowrap;
+    }
+  }
+
+  &__button--add {
+    @include button-compact(var(--color-primary));
+  }
+
+  &__button--delete {
+    @include button-compact(var(--color-error));
+  }
+}

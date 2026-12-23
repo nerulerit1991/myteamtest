@@ -1,0 +1,25 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'mediaqueries' as *;
+
+.home-page {
+  &__section {
+    padding-block: $space-12;
+
+    @include desktop-up {
+      padding-block: $space-16;
+    }
+  }
+
+  &__title {
+    @include heading($font-size-h1-mobile);
+
+    @include desktop-up {
+      font-size: $font-size-h1-desktop;
+    }
+  }
+
+  &__table {
+    margin-top: $space-8;
+  }
+}
