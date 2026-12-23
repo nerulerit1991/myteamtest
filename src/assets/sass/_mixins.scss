@@ -14,10 +14,57 @@
   outline-offset: 2px;
 }
 
+// Hides content visually while keeping it available to screen readers.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @mixin heading($size) {
   font-size: $size;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;
+}
+
+// Small table / inline action button; $background is a CSS color value (e.g. var(--color-primary)).
+@mixin button-compact($background) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: $space-2 $space-4;
+  border: 0;
+  border-radius: $radius-sm;
+  background-color: $background;
+  color: var(--color-surface);
+  font: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: opacity $transition-fast, transform $transition-fast;
+
+  &:hover {
+    opacity: 0.9;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
 }
 
 @mixin button-primary {
